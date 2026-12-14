@@ -10,9 +10,23 @@ const sortedProjects = allProjects.sort(
 );
 ---
 
-<BaseLayout title="Portafolio | Desarrollador Full-Stack">
+<BaseLayout title="fmaussaDev">
+  <section class="profile-card" aria-labelledby="profile-name">
+    <img
+      class="profile-avatar"
+      src="https://developers.elementor.com/docs/assets/img/elementor-placeholder-image.png"
+      alt="Imagen de perfil placeholder"
+      width="160"
+      height="160"
+    />
+    <div class="profile-copy">
+      <h1 id="profile-name">fmaussaDev</h1>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+    </div>
+  </section>
+
   <section id="proyectos" class="projects-section">
-    <h1>Proyectos Destacados</h1>
+    <h2>Proyectos Destacados</h2>
     <div class="grid">
       {sortedProjects.map((project) => (
         <ProjectCard
