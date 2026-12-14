@@ -1,0 +1,49 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { title, description, publishDate, stack, repoUrl, liveUrl, cover } = project.data;
+---
+
+<BaseLayout title={`${title} | Portafolio`} description={description}>
+  <article class="project-detail">
+    <a class="back-link" href="/">← Volver a proyectos</a>
+    <header class="project-hero">
+      <div>
+        <p class="eyebrow">Proyecto destacado</p>
+        <h1>{title}</h1>
+        <p class="project-lead">{description}</p>
+        <div class="project-links">
+          {liveUrl && <a class="button button-primary" href={liveUrl} target="_blank" rel="noopener noreferrer">Ver proyecto</a>}
+          {repoUrl && <a class="button button-secondary" href={repoUrl} target="_blank" rel="noopener noreferrer">Código fuente</a>}
+        </div>
+      </div>
+      {cover && <img class="project-cover" src={cover.src} alt={`Captura de ${title}`} />}
+    </header>
+
+    <div class="project-meta">
+      <div>
+        <span>Fecha</span>
+        <strong>{publishDate.toLocaleDateString('es', { year: 'numeric', month: 'long', day: 'numeric' })}</strong>
+      </div>
+      <div>
+        <span>Tecnologías</span>
+        <ul class="meta-stack">{stack.map((tech) => <li>{tech}</li>)}</ul>
+      </div>
+    </div>
+
+    <div class="project-content">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

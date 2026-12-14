@@ -16,3 +16,5 @@ const projects = defineCollection({
       cover: image(), // Valida que la imagen exista y la optimiza a WebP
     }),
 });
+
+export const collections = { projects };

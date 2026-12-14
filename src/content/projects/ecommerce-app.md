@@ -6,7 +6,7 @@ featured: true
 stack: ["TypeScript", "React", "Supabase", "Tailwind CSS"]
 repoUrl: "https://github.com/usuario/inventario-app"
 liveUrl: "https://inventario-demo.vercel.app"
-cover: "../../assets/projects/inventario-preview.png"
+cover: "../../assets/projects/inventario-preview.svg"
 ---
 
 ## El problema
