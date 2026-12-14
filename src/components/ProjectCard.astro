@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  slug: string;
+  title: CollectionEntry<'projects'>['data']['title'];
+  description: CollectionEntry<'projects'>['data']['description'];
+  stack: CollectionEntry<'projects'>['data']['stack'];
+  cover: CollectionEntry<'projects'>['data']['cover'];
+}
+
+const { slug, title, description, stack, cover } = Astro.props;
+---
+
+<article>
+  <Image src={cover} alt={`Captura de ${title}`} width={600} height={340} />
+  <h2><a href={`/projects/${slug}`}>{title}</a></h2>
+  <p>{description}</p>
+  <ul>
+    {stack.map((tech) => <li>{tech}</li>)}
+  </ul>
+</article>
