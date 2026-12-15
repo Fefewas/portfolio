@@ -17,7 +17,7 @@ const { title, description, publishDate, stack, repoUrl, liveUrl, cover } = proj
 
 <BaseLayout title={`${title} | Portafolio`} description={description}>
   <article class="project-detail">
-    <a class="back-link" href="/">← Volver a proyectos</a>
+    <a class="back-link" href={import.meta.env.BASE_URL}>← Volver a proyectos</a>
     <header class="project-hero">
       <div>
         <p class="eyebrow">Proyecto destacado</p>
