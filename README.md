@@ -41,3 +41,9 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+## Despliegue en GitHub Pages
+
+El workflow de GitHub Actions compila el sitio y publica el contenido de `dist/` en la rama `gh-pages` al actualizar `master`.
+
+En **Settings → Pages**, configura la fuente como **Deploy from a branch**, selecciona `gh-pages` y la carpeta `/(root)`. No selecciones `master`: contiene archivos `.astro` que Jekyll no puede compilar. El archivo `public/.nojekyll` evita que Jekyll procese los archivos generados por Astro.
