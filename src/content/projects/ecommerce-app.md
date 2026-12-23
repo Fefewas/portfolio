@@ -4,7 +4,7 @@ description: "Aplicación full-stack con autenticación, control de stock en tie
 publishDate: 2026-11-15
 featured: true
 stack: ["TypeScript", "React", "Supabase", "Tailwind CSS"]
-repoUrl: "https://github.com/usuario/inventario-app"
+repoUrl: "https://github.com/Fefewas/irregular-mirror-ui"
 liveUrl: "https://inventario-demo.vercel.app"
 cover: "../../assets/projects/inventario-preview.svg"
 ---

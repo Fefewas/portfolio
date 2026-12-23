@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Pagina no encontrada | Portafolio" description="La pagina solicitada no existe.">
+  <section class="not-found" aria-labelledby="not-found-title">
+    <p class="eyebrow">Error 404</p>
+    <h1 id="not-found-title">Esta pagina no existe</h1>
+    <p>El enlace puede estar roto o el contenido pudo haberse movido.</p>
+    <a class="button button-primary" href={import.meta.env.BASE_URL}>Volver al inicio</a>
+  </section>
+</BaseLayout>
